@@ -1,16 +1,13 @@
 import os
+from moviepy.editor import ColorClip, TextClip, CompositeVideoClip
 
-from moviepy import ColorClip, CompositeVideoClip, TextClip
+def main():
+    out_dir = "output"
+    os.makedirs(out_dir, exist_ok=True)
+    bg = ColorClip(size=(1280, 720), color=(0, 0, 64), duration=10)
+    txt = TextClip("Have fun", fontsize=90, color="white").set_position(("center", "center")).set_duration(10)
+    video = CompositeVideoClip([bg, txt], size=(1280, 720))
+    video.write_videofile(os.path.join(out_dir, "have_fun.mp4"), fps=24, codec="libx264", audio=False)
 
-WIDTH, HEIGHT, DURATION, FPS = 1280, 720, 10, 24
-BG_COLOR = (15, 30, 70)
-FONT_CANDIDATES = [
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-    "C:/Windows/Fonts/arial.ttf",
-    "/System/Library/Fonts/Supplemental/Arial.ttf",
-]
-
-
-def find_font():
-    for path in FONT_C
+if __name__ == "__main__":
+    main()
